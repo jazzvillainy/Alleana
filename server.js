@@ -1,3 +1,4 @@
+require("dotenv").config();
 const express = require("express");
 
 /**
@@ -8,6 +9,7 @@ const express = require("express");
  */
 
 const { sequelize, models } = require("./database/connection");
+const authRoutes = require("./routes/auth");
 const walletRoutes = require("./routes/wallet");
 const callRoutes = require("./routes/calls");
 
@@ -15,6 +17,7 @@ const app = express();
 app.use(express.json());
 
 // Register routes
+app.use("/api/auth", authRoutes(models));
 app.use("/api/wallet", walletRoutes(models));
 app.use("/api/calls", callRoutes(models));
 

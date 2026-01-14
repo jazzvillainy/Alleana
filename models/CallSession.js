@@ -2,8 +2,13 @@ const { DataTypes } = require("sequelize");
 
 module.exports = (sequelize) => {
   return sequelize.define("CallSession", {
-    callerId: { type: DataTypes.INTEGER, allowNull: false },
-    receiverId: { type: DataTypes.INTEGER, allowNull: false },
+    id: {
+      type: DataTypes.UUID,
+      defaultValue: DataTypes.UUIDV4,
+      primaryKey: true,
+    },
+    callerId: { type: DataTypes.UUID, allowNull: false },
+    receiverId: { type: DataTypes.UUID, allowNull: false },
     status: {
       type: DataTypes.ENUM(
         "initiated",

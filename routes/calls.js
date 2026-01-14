@@ -17,17 +17,12 @@ module.exports = (models) => {
       status: "initiated",
     });
 
-    // In a real app, you'd trigger a WebSocket event to the receiver here
     res.status(201).json({ sessionId: session.id, status: session.status });
   });
 
-  /**
-   * Update Call State (Signaling)
-   * This acts as the "Signal" to move from ringing -> connected -> ended
-   */
   router.patch("/:id/state", authenticate, async (req, res) => {
     const { id } = req.params;
-    const { status } = req.body; // e.g., 'connected' or 'ended'
+    const { status } = req.body;
 
     const session = await CallSession.findByPk(id);
     if (!session) return res.status(404).json({ error: "Session not found" });

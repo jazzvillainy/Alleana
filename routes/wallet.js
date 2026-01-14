@@ -6,9 +6,7 @@ module.exports = (models) => {
   const router = express.Router();
   const { User, Wallet, Transaction } = models;
 
-  /**
-   * Fund Wallet - Demonstrates OnePipe Integration
-   */
+  
   router.post("/wallet/fund", authenticate, async (req, res) => {
     const { amount } = req.body;
     const user = await User.findByPk(req.user.id);

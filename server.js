@@ -1,12 +1,7 @@
 require("dotenv").config();
 const express = require("express");
 
-/**
- * ARCHITECTURAL NOTE:
- * We are using Sequelize for ORM, Postgres as the dialect.
- * OnePipe is mocked via a service class to simulate the external API response.
- * REST-based signaling tracks call states without the complexity of a full WebRTC mesh yet.
- */
+
 
 const { sequelize, models } = require("./database/connection");
 const authRoutes = require("./routes/auth");
